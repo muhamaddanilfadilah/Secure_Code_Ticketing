@@ -86,11 +86,7 @@ class TicketController extends Controller
      */
     public function show(Ticket $ticket): View
     {
-        // Laravel otomatis mencari Ticket berdasarkan ID dari URL
-        // Jika tidak ditemukan, otomatis return 404
-        
-        // Load relasi user
-        $ticket->load('user');
+        $ticket->load(['user', 'comments.user']);
 
         return view('tickets.show', compact('ticket'));
     }
